@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Segundos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #4facfe;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Convertir segundos</h2>
+    
+    <input type="number" id="segundos" placeholder="Ingresa segundos">
+    <br>
+    
+    <button onclick="convertir()">Convertir</button>
+    
+    <p id="resultado"></p>
+</div>
+
+<script>
+function convertir() {
+    let totalSegundos = parseInt(document.getElementById("segundos").value);
+
+    if (isNaN(totalSegundos) || totalSegundos < 0) {
+        document.getElementById("resultado").innerText = "Por favor ingresa un número válido";
+        return;
+    }
+
+    let horas = Math.floor(totalSegundos / 3600);
+    let minutos = Math.floor((totalSegundos % 3600) / 60);
+    let segundos = totalSegundos % 60;
+
+    document.getElementById("resultado").innerText = 
+        totalSegundos + " segundos corresponden a " + 
+        horas + "h, " + minutos + "m y " + segundos + "s";
+}
+</script>
+
+</body>
+</html>
